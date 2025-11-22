@@ -1,0 +1,582 @@
+/*region Container / Video*/
+.cinematicjs-video-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+.cinematicjs-video-container, .cinematicjs-video-container * {
+    box-sizing: border-box;
+    word-wrap: normal;
+    word-break: normal;
+}
+
+.cinematicjs-video-container video {
+    flex-basis: 0;
+    flex-shrink: 1;
+    flex-grow: 1;
+    width: 100%;
+    background-size: cover;
+    outline: none;
+}
+
+.cinematicjs-video-container.cinematicjs-video-user-inactive {
+    cursor: none;
+}
+
+/*endregion*/
+
+/*region Cues / Subtitles*/
+.cinematicjs-video-cues-container {
+    display: flex;
+    position: absolute;
+    top: 48px;
+    bottom: 80px;
+    left: 32px;
+    right: 32px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.cinematicjs-video-cues-container > div {
+    color: white;
+    background-color: #00000094;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/*endregion*/
+
+.cinematicjs-ui-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transition: visibility 0.5s ease-in, opacity 0.5s ease-out;
+    pointer-events: none;
+}
+
+.cinematicjs-ui-wrapper * {
+    pointer-events: all;
+}
+
+/*region Header*/
+.cinematicjs-video-header {
+    display: flex;
+    flex-wrap: wrap;
+    list-style-type: none;
+    background: transparent;
+    padding: 8px;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.25) 82%, rgba(0, 0, 0, 0) 100%);
+}
+
+.cinematicjs-video-header .cinematicjs-video-icon {
+    max-height: 48px;
+    max-width: 48px;
+    margin-right: 8px;
+    box-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.7);
+}
+
+.cinematicjs-video-header .cinematicjs-video-title {
+    margin-right: 8px;
+    color: #ffffff;
+    cursor: default;
+    opacity: 0.9;
+    transition: opacity .1s ease-in-out;
+    text-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.cinematicjs-video-header .cinematicjs-video-title.cinematicjs-clickable:hover {
+    opacity: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-description:hover {
+    opacity: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-info-button {
+    color: #ffffff;
+    cursor: pointer;
+    flex-grow: 0;
+    opacity: 0.9;
+    transition: opacity .1s ease-in-out;
+    text-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.7);
+    line-height: 8px;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.cinematicjs-video-header .cinematicjs-video-info-button:hover {
+    opacity: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-info-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.cinematicjs-video-header .cinematicjs-video-info-button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-header-spacer {
+    flex-grow: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-close-button {
+    color: #ffffff;
+    cursor: pointer;
+    flex-grow: 0;
+    opacity: 0.9;
+    transition: opacity .1s ease-in-out;
+    text-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.cinematicjs-video-header .cinematicjs-video-close-button:hover {
+    opacity: 1;
+}
+
+.cinematicjs-video-header .cinematicjs-video-close-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.cinematicjs-video-header .cinematicjs-video-close-button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+/*endregion*/
+
+.cinematicjs-ui-wrapper .cinematicjs-video-description {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity .1s ease-in-out;
+    text-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.7);
+}
+
+/*region Footer / Controls*/
+.cinematicjs-video-footer {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.25) 82%, rgba(0, 0, 0, 0) 100%);
+}
+
+.cinematicjs-video-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.cinematicjs-video-controls > * {
+    margin: 4px;
+}
+
+.cinematicjs-video-controls .cinematicjs-hidden, .cinematicjs-video-controls .cinematicjs-video-control-button.cinematicjs-hidden {
+    display: none !important;
+}
+
+.cinematicjs-video-controls .video-control-spacer {
+    flex-grow: 1;
+}
+
+.cinematicjs-video-controls .cinematicjs-video-control-button {
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    cursor: pointer;
+    flex-grow: 0;
+    opacity: 0.9;
+    transition: opacity .1s ease-in-out;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.cinematicjs-video-controls .cinematicjs-video-control-button:hover {
+    opacity: 1;
+}
+
+.cinematicjs-video-controls .cinematicjs-video-control-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.cinematicjs-video-controls .cinematicjs-video-control-button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+.cinematicjs-video-control-button svg, .cinematicjs-video-close-button svg, .cinematicjs-video-info-button svg {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 3px;
+    fill: #ffffff;
+    pointer-events: none;
+}
+
+/*endregion*/
+
+/*region Progress / Buffer Bar*/
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper {
+    position: relative;
+    width: 100%;
+    flex-grow: 1;
+    padding: 8px 0;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-progress-bar,
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    cursor: pointer;
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-progress-bar,
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: none;
+    overflow: hidden;
+    background: transparent;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar {
+    background: rgba(128, 128, 128, 0.5);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-progress-bar::-webkit-progress-bar {
+    background: transparent;
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-progress-bar::-webkit-progress-value {
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-progress-bar::-moz-progress-bar {
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar::-webkit-progress-bar {
+    background: rgba(128, 128, 128, 0.5);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar::-webkit-progress-value {
+    background: rgba(180, 180, 180, 0.6);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper .cinematicjs-video-buffer-bar::-moz-progress-bar {
+    background: rgba(180, 180, 180, 0.6);
+}
+
+.cinematicjs-video-footer .cinematicjs-video-progress-wrapper:focus-within {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
+
+/*endregion*/
+
+/*region Deeplink Button*/
+.cinematicjs-video-controls .cinematicjs-video-control-button.cinematicjs-copied svg {
+    fill: #69f0ae;
+}
+
+.cinematicjs-video-controls .cinematicjs-video-control-button.cinematicjs-copied:before {
+    content: attr(data-copied-text);
+    position: absolute;
+    transition: all 0.15s ease;
+    color: #000;
+    border-radius: 10px;
+    top: auto;
+    bottom: 32px;
+    transform: translate3d(-50%, 0, 0);
+    font-size: 0.8em;
+    padding: 0.5em 0.75em;
+    background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+}
+
+/*endregion*/
+
+/*region Timer*/
+.cinematicjs-video-controls .cinematicjs-video-control-timer {
+    flex-shrink: 0;
+    padding-left: 8px;
+    color: #ffffff;
+    text-shadow: 0 0 7px rgba(0, 0, 0, 0.2), 0 0 1em rgba(0, 0, 0, 0.3);
+}
+
+/*endregion*/
+
+/*region Fullscreen*/
+.cinematicjs-video-container[data-fullscreen=true] {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.cinematicjs-video-container[data-fullscreen=true] video {
+    height: auto;
+}
+
+.cinematicjs-video-container[data-fullscreen=true] .cinematicjs-ui-wrapper {
+    position: absolute;
+    width: 100%;
+    z-index: 2147483647;
+}
+
+/* hide controls on fullscreen with WebKit */
+.cinematicjs-video-container[data-fullscreen=true] video::-webkit-media-controls {
+    display: none !important;
+}
+
+html:-ms-fullscreen {
+    width: 100%;
+}
+
+:-webkit-full-screen {
+    background-color: transparent;
+}
+
+/*endregion*/
+
+/*region Volume Control*/
+.cinematicjs-video-volume-wrapper {
+    display: flex
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider {
+    display: none;
+    width: 80px;
+    background-color: transparent;
+    -webkit-appearance: none;
+}
+
+.cinematicjs-video-volume-wrapper:hover .cinematicjs-video-volume-slider {
+    display: initial;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider::-webkit-slider-runnable-track {
+    background: #ffffff3a;
+    border-radius: 4px;
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider::-webkit-slider-thumb {
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -2px;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider::-moz-range-track {
+    background: #ffffff3a;
+    border-radius: 4px;
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+}
+
+.cinematicjs-video-volume-wrapper .cinematicjs-video-volume-slider::-moz-range-thumb {
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/*endregion*/
+
+/*region Dropdown*/
+.cinematicjs-video-control-dropdown {
+    position: relative;
+    height: 24px;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content {
+    display: none;
+    position: absolute;
+    bottom: 32px;
+    right: 0;
+    min-width: 90px;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: black;
+    text-decoration: none;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content select {
+    padding: 0;
+    width: 60px;
+}
+
+.cinematicjs-video-control-dropdown.cinematicjs-dropdown-active .cinematicjs-video-dropdown-content {
+    display: block;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-section {
+    display: flex;
+    padding: 12px;
+    justify-content: space-between;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-section + .cinematicjs-video-dropdown-section {
+    border-top: 1px solid rgb(0 0 0 / 15%);
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content span {
+    margin: 0px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: default;
+    margin-right: 8px;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content select {
+    flex-grow: 0;
+    appearance: none;
+    border: none;
+    font-size: 18px;
+    text-align: end;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 1px;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content select:focus:not(:focus-visible) {
+    outline: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content select.mouse-focus {
+    outline: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.cinematicjs-video-control-dropdown .cinematicjs-video-dropdown-content select:focus-visible:not(.mouse-focus) {
+    outline: 2px solid #000000 !important;
+    outline-offset: 2px;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/*endregion*/
+
+/*region Feedback Overlay*/
+.cinematicjs-video-overlay-wrapper {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    transition: visibility 0.1s ease-in, opacity 0.1s ease-out;
+}
+
+.cinematicjs-video-overlay-container {
+    width: 136px;
+    height: 136px;
+    fill: #ffffff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 50%;
+
+    transition: transform 0.1s ease-in;
+}
+
+.cinematicjs-video-overlay-wrapper.cinematicjs-hidden .cinematicjs-video-overlay-container {
+    transform: scale(0.7);
+}
+
+.cinematicjs-video-overlay-container .cinematicjs-video-overlay-icon svg {
+    width: 56px;
+    height: 56px;
+    fill: #ffffff;
+}
+
+.cinematicjs-video-overlay-container .cinematicjs-video-overlay-text {
+    margin-top: 4px;
+    text-align: center;
+    color: #ffffff;
+}
+
+/*endregion*/
+
+/*region SVG icons*/
+.cinematicjs-icon-container {
+    /* Hide the icon container so it does not mess with the page height */
+    display: none;
+}
+
+/*endregion*/
+
+/*region Helpers*/
+.cinematicjs-hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.cinematicjs-clickable {
+    cursor: pointer !important;
+}
+
+/*endregion*/
